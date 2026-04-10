@@ -47,7 +47,7 @@ export default function EditArticlePage() {
           *,
           images:article_images (
             id,
-            image_url,
+            url,
             alt_text,
             caption,
             sort_order
@@ -75,8 +75,8 @@ export default function EditArticlePage() {
       // Load images
       const loadedImages = (data.images || [])
         .sort((a: { sort_order: number }, b: { sort_order: number }) => a.sort_order - b.sort_order)
-        .map((img: { image_url: string; alt_text: string | null; caption: string | null }) => ({
-          url: img.image_url,
+        .map((img: { url: string; alt_text: string | null; caption: string | null }) => ({
+          url: img.url,
           alt: img.alt_text || '',
           caption: img.caption || '',
         }))
@@ -213,7 +213,7 @@ export default function EditArticlePage() {
     if (images.length > 0) {
       const imageData = images.map((img, index) => ({
         article_id: articleId,
-        image_url: img.url,
+        url: img.url,
         alt_text: img.alt || null,
         caption: img.caption || null,
         sort_order: index,

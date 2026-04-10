@@ -192,7 +192,7 @@ export default function NewArticlePage() {
     if (images.length > 0) {
       const imageData = images.map((img, index) => ({
         article_id: data.id,
-        image_url: img.url,
+        url: img.url,
         alt_text: img.alt || null,
         caption: img.caption || null,
         sort_order: index,
