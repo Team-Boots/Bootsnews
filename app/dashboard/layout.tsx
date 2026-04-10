@@ -28,7 +28,7 @@ export default async function DashboardLayout({
         userEmail={user.email} 
         userName={profile?.full_name || undefined}
       />
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 overflow-auto dashboard-content-glow">
         {children}
       </main>
     </div>

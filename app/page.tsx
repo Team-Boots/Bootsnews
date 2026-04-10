@@ -12,9 +12,12 @@ export default function HomePage() {
             <div className="p-2 rounded-lg bg-primary">
               <Newspaper className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">Newsletter Studio</span>
+            <span className="text-xl font-bold text-foreground">Boots News</span>
           </div>
           <nav className="flex items-center gap-4">
+            <Button variant="ghost" asChild>
+              <Link href="/articles">Articles</Link>
+            </Button>
             <Button variant="ghost" asChild>
               <Link href="/auth/login">Sign in</Link>
             </Button>

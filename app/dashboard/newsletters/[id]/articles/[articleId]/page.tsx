@@ -16,16 +16,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   
   const { data: article, error } = await supabase
     .from('articles')
-    .select(`
-      *,
-      images:article_images (
-        id,
-        image_url,
-        alt_text,
-        caption,
-        sort_order
-      )
-    `)
+    .select('*')
     .eq('id', articleId)
     .single()
 
@@ -33,7 +24,20 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     notFound()
   }
 
-  const sortedImages = article.images?.sort((a: { sort_order: number }, b: { sort_order: number }) => a.sort_order - b.sort_order) || []
+  // Fetch images separately to handle column name variations
+  const { data: rawImages } = await supabase
+    .from('article_images')
+    .select('*')
+    .eq('article_id', articleId)
+    .order('sort_order', { ascending: true })
+
+  const sortedImages = (rawImages ?? []).map((img: Record<string, unknown>) => ({
+    id: img.id as string,
+    image_url: (img.image_url ?? img.url ?? '') as string,
+    alt_text: (img.alt_text ?? null) as string | null,
+    caption: (img.caption ?? null) as string | null,
+    sort_order: (img.sort_order ?? 0) as number,
+  }))
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
@@ -101,7 +105,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
       {/* AI Summary */}
       {article.ai_summary && (
-        <Card className="border-border/50 mb-6 bg-accent/5">
+        <Card className="border-border/50 mb-6">
           <CardHeader>
             <CardTitle className="text-lg">AI Summary</CardTitle>
           </CardHeader>

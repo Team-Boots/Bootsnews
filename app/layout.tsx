@@ -7,8 +7,9 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Newsletter Studio',
-  description: 'AI-powered newsletter management by AgentBoots.ai',
+  title: 'Boots News — AI-Powered Articles & Insights',
+  description: 'Articles on AI, proposals, and business automation from Boots On The Ground AI.',
+  metadataBase: new URL('https://bootsnews.com'),
   icons: {
     icon: [
       {
