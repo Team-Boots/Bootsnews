@@ -4,24 +4,9 @@ import { createClient } from '@/lib/supabase/server'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent } from '@/components/ui/empty'
-import { 
-  ArrowLeft, 
-  Edit, 
-  Plus, 
-  FileText, 
-  MoreHorizontal,
-  Eye,
-  Trash2,
-  GripVertical
-} from 'lucide-react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { ArrowLeft, Edit, Plus, FileText } from 'lucide-react'
 import { PublishNewsletterButton } from '@/components/newsletter/publish-button'
-import { DeleteArticleButton } from '@/components/newsletter/delete-article-button'
+import { ArticleListItem } from '@/components/newsletter/article-list-item'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -149,60 +134,12 @@ export default async function NewsletterDetailPage({ params }: PageProps) {
           {sortedArticles.length > 0 ? (
             <div className="space-y-3">
               {sortedArticles.map((article, index) => (
-                <div
+                <ArticleListItem
                   key={article.id}
-                  className="flex items-center gap-4 p-4 rounded-lg border border-border/50 hover:bg-muted/50 transition-colors"
-                >
-                  <div className="text-muted-foreground cursor-move">
-                    <GripVertical className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs text-muted-foreground">#{index + 1}</span>
-                      <Link 
-                        href={`/dashboard/newsletters/${id}/articles/${article.id}`}
-                        className="font-medium text-foreground hover:text-accent truncate"
-                      >
-                        {article.title}
-                      </Link>
-                      <ArticleStatusBadge status={article.status} />
-                    </div>
-                    {article.excerpt && (
-                      <p className="text-sm text-muted-foreground truncate">{article.excerpt}</p>
-                    )}
-                    {article.category && (
-                      <span className="text-xs text-muted-foreground mt-1 inline-block">
-                        {article.category}
-                      </span>
-                    )}
-                  </div>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem asChild>
-                        <a href={`/dashboard/newsletters/${id}/articles/${article.id}`}>
-                          <Eye className="mr-2 h-4 w-4" />
-                          View
-                        </a>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <a href={`/dashboard/newsletters/${id}/articles/${article.id}/edit`}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          Edit
-                        </a>
-                      </DropdownMenuItem>
-                      <DeleteArticleButton 
-                        articleId={article.id} 
-                        articleTitle={article.title}
-                        newsletterId={id}
-                      />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
+                  article={article}
+                  newsletterId={id}
+                  index={index}
+                />
               ))}
             </div>
           ) : (
@@ -237,19 +174,6 @@ function StatusBadge({ status }: { status: string }) {
   return (
     <span className={`px-2.5 py-1 text-xs font-medium rounded-full ${styles[status as keyof typeof styles] || styles.draft}`}>
       {status.charAt(0).toUpperCase() + status.slice(1)}
-    </span>
-  )
-}
-
-function ArticleStatusBadge({ status }: { status: string }) {
-  const styles = {
-    draft: 'bg-amber-50 text-amber-700 border-amber-200',
-    published: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  }
-
-  return (
-    <span className={`px-2 py-0.5 text-xs font-medium rounded border ${styles[status as keyof typeof styles] || styles.draft}`}>
-      {status}
     </span>
   )
 }
