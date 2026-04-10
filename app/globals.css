@@ -139,3 +139,25 @@
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Inside cards, reset all color tokens to light-mode so content is readable */
+.dashboard-content-glow [data-slot="card"] {
+  --foreground: oklch(0.145 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --primary: oklch(0.782 0.151 74.7);
+  --primary-foreground: oklch(0.236 0.033 275.9);
+  --secondary: oklch(0.959 0.005 275.0);
+  --secondary-foreground: oklch(0.236 0.033 275.9);
+  --accent: oklch(0.782 0.151 74.7);
+  --accent-foreground: oklch(0.236 0.033 275.9);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.715 0.137 75.4);
+  --muted: oklch(0.959 0.005 275.0);
+  color: oklch(0.145 0 0);
+}
+
+/* Outline buttons inside cards need visible dark border + text */
+.dashboard-content-glow [data-slot="card"] [data-slot="button"] {
+  --foreground: oklch(0.145 0 0);
+}

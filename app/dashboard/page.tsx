@@ -87,7 +87,7 @@ export default async function DashboardPage() {
             <CardTitle>Recent Newsletters</CardTitle>
             <CardDescription>Your latest newsletter projects</CardDescription>
           </div>
-          <Button variant="outline" asChild>
+          <Button variant="outline" asChild className="bg-white text-foreground border-border hover:bg-white/90">
             <Link href="/dashboard/newsletters">
               View all
               <ArrowRight className="ml-2 h-4 w-4" />
