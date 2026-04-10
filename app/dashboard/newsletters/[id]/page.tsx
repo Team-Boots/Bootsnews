@@ -184,16 +184,16 @@ export default async function NewsletterDetailPage({ params }: PageProps) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
-                        <Link href={`/dashboard/newsletters/${id}/articles/${article.id}`}>
+                        <a href={`/dashboard/newsletters/${id}/articles/${article.id}`}>
                           <Eye className="mr-2 h-4 w-4" />
                           View
-                        </Link>
+                        </a>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
-                        <Link href={`/dashboard/newsletters/${id}/articles/${article.id}/edit`}>
+                        <a href={`/dashboard/newsletters/${id}/articles/${article.id}/edit`}>
                           <Edit className="mr-2 h-4 w-4" />
                           Edit
-                        </Link>
+                        </a>
                       </DropdownMenuItem>
                       <DeleteArticleButton 
                         articleId={article.id} 
