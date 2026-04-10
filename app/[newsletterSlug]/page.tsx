@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
+
+export const dynamic = 'force-dynamic'
 import { Newspaper, ArrowRight } from 'lucide-react'
 
 const BASE_URL = 'https://bootsnews.com'
