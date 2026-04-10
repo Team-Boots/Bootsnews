@@ -143,6 +143,14 @@ export default function NewArticlePage() {
     const slug = generateSlug(title)
     const keywords = seoKeywords ? seoKeywords.split(',').map(k => k.trim()) : null
 
+    // Get the authenticated user
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      toast.error('You must be logged in to create an article')
+      setLoading(false)
+      return
+    }
+
     // Get the highest sort order
     const { data: existingArticles } = await supabase
       .from('articles')
@@ -157,6 +165,7 @@ export default function NewArticlePage() {
       .from('articles')
       .insert({
         newsletter_id: newsletterId,
+        user_id: user.id,
         title: title.trim(),
         slug,
         content: content || null,
