@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
+
+export const dynamic = 'force-dynamic'
 import { Newspaper, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {

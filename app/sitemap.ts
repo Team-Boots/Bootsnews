@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 
+export const dynamic = 'force-dynamic'
+
 const BASE_URL = 'https://bootsnews.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
